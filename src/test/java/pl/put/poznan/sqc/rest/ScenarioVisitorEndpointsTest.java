@@ -65,4 +65,49 @@ class ScenarioVisitorEndpointsTest {
                 .andExpect(jsonPath("$.steps.length()").value(2))
                 .andExpect(jsonPath("$.steps[1].substeps").doesNotExist());
     }
+
+    @Test
+    void stepsWithoutActorEndpointReturnsOnlyInvalidSteps() throws Exception {
+        String json =
+                "{"
+                + "\"title\":\"Actor check\","
+                + "\"actors\":[\"Librarian\"],"
+                + "\"systemActor\":\"System\","
+                + "\"steps\":["
+                + "  {\"text\":\"Librarian opens form\"},"
+                + "  {\"text\":\"IF: Librarian adds copies\",\"substeps\":["
+                + "    {\"text\":\"System saves copy\"},"
+                + "    {\"text\":\"Form is displayed\"}"
+                + "  ]},"
+                + "  {\"text\":\"Librarian confirms\"}"
+                + "]"
+                + "}";
+        mockMvc.perform(post("/api/scenarios/steps-without-actor")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.steps.length()").value(1))
+                .andExpect(jsonPath("$.steps[0]").value("Form is displayed"));
+    }
+
+    @Test
+    void stepsWithoutActorEndpointReturnsEmptyListWhenAllStepsAreValid() throws Exception {
+        String json =
+                "{"
+                + "\"title\":\"All valid\","
+                + "\"actors\":[\"Librarian\"],"
+                + "\"systemActor\":\"System\","
+                + "\"steps\":["
+                + "  {\"text\":\"Librarian opens form\"},"
+                + "  {\"text\":\"IF: Librarian adds copies\",\"substeps\":["
+                + "    {\"text\":\"System saves copy\"}"
+                + "  ]}"
+                + "]"
+                + "}";
+        mockMvc.perform(post("/api/scenarios/steps-without-actor")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.steps.length()").value(0));
+    }
 }
