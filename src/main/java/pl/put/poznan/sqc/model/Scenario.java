@@ -1,6 +1,7 @@
 package pl.put.poznan.sqc.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import pl.put.poznan.sqc.visitor.ScenarioVisitor;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -150,6 +151,20 @@ public class Scenario {
     public void addStep(Step step) {
         Objects.requireNonNull(step, "Step must not be null");
         this.steps.add(step);
+    }
+
+    /**
+     * Accepts a {@link ScenarioVisitor}, visiting this scenario first and then
+     * recursively traversing all top-level steps and their substeps.
+     *
+     * @param visitor visitor to accept (must not be {@code null})
+     */
+    public void accept(ScenarioVisitor visitor) {
+        Objects.requireNonNull(visitor, "Visitor must not be null");
+        visitor.visit(this);
+        for (Step step : steps) {
+            step.accept(visitor);
+        }
     }
 
     @Override

@@ -2,6 +2,7 @@ package pl.put.poznan.sqc.model;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import pl.put.poznan.sqc.visitor.ScenarioVisitor;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -108,6 +109,20 @@ public class Step {
      */
     public boolean hasSubsteps() {
         return !substeps.isEmpty();
+    }
+
+    /**
+     * Accepts a {@link ScenarioVisitor}, visiting this step first and then
+     * recursively traversing all nested substeps.
+     *
+     * @param visitor visitor to accept (must not be {@code null})
+     */
+    public void accept(ScenarioVisitor visitor) {
+        Objects.requireNonNull(visitor, "Visitor must not be null");
+        visitor.visit(this);
+        for (Step substep : substeps) {
+            substep.accept(visitor);
+        }
     }
 
     @Override
