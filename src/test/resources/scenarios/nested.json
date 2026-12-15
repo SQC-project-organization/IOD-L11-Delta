@@ -1,0 +1,55 @@
+{
+  "title": "Dodanie książki",
+  "actors": [
+    "Bibliotekarz"
+  ],
+  "systemActor": "System",
+  "steps": [
+    {
+      "text": "Bibliotekarz wybiera opcje dodania nowej pozycji książkowej"
+    },
+    {
+      "text": "Wyświetla się formularz."
+    },
+    {
+      "text": "Bibliotekarz podaje dane książki."
+    },
+    {
+      "text": "IF: Bibliotekarz pragnie dodać egzemplarze książki",
+      "substeps": [
+        {
+          "text": "Bibliotekarz wybiera opcję definiowania egzemplarzy"
+        },
+        {
+          "text": "System prezentuje zdefiniowane egzemplarze"
+        },
+        {
+          "text": "FOR EACH egzemplarz:",
+          "substeps": [
+            {
+              "text": "Bibliotekarz wybiera opcję dodania egzemplarza"
+            },
+            {
+              "text": "System prosi o podanie danych egzemplarza"
+            },
+            {
+              "text": "Bibliotekarz podaje dane egzemplarza i zatwierdza."
+            },
+            {
+              "text": "System informuje o poprawnym dodaniu egzemplarza i prezentuje zaktualizowaną listę egzemplarzy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Bibliotekarz zatwierdza dodanie książki."
+    },
+    {
+      "text": "System informuje o poprawnym dodaniu książki."
+    },
+    {
+      "text": "ELSE: System pomija dodawanie książki."
+    }
+  ]
+}

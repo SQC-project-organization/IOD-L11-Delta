@@ -1,0 +1,21 @@
+{
+  "title": "Logowanie",
+  "actors": [
+    "Uzytkownik"
+  ],
+  "systemActor": "System",
+  "steps": [
+    {
+      "text": "Uzytkownik otwiera strone logowania."
+    },
+    {
+      "text": "System wyswietla formularz logowania."
+    },
+    {
+      "text": "Uzytkownik podaje login i haslo."
+    },
+    {
+      "text": "System potwierdza zalogowanie."
+    }
+  ]
+}
