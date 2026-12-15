@@ -17,8 +17,10 @@ import pl.put.poznan.sqc.model.Scenario;
 import pl.put.poznan.sqc.visitor.KeywordCountVisitor;
 import pl.put.poznan.sqc.visitor.LevelLimitVisitor;
 import pl.put.poznan.sqc.visitor.StepCountVisitor;
+import pl.put.poznan.sqc.visitor.StepsWithoutActorVisitor;
 
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -123,5 +125,23 @@ public class ScenarioController {
         LevelLimitVisitor visitor = new LevelLimitVisitor(level);
         scenario.accept(visitor);
         return ResponseEntity.ok(visitor.getLimitedScenario());
+    }
+
+    /**
+     * Returns the texts of all steps that do not start with any actor name.
+     * Leading control keywords (IF, ELSE, FOR EACH) are ignored during the check.
+     *
+     * @param scenarioJson raw JSON representation of a scenario
+     * @return HTTP 200 with JSON containing a {@code steps} list of offending step texts
+     * @throws JsonProcessingException if the request body is not valid scenario JSON
+     */
+    @PostMapping(value = "/steps-without-actor", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String, List<String>>> stepsWithoutActor(
+            @RequestBody(required = false) String scenarioJson) throws JsonProcessingException {
+        logger.info("POST /api/scenarios/steps-without-actor");
+        Scenario scenario = scenarioParser.parse(scenarioJson);
+        StepsWithoutActorVisitor visitor = new StepsWithoutActorVisitor();
+        scenario.accept(visitor);
+        return ResponseEntity.ok(Collections.singletonMap("steps", visitor.getStepsWithoutActor()));
     }
 }
