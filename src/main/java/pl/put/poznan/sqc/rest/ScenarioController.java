@@ -11,8 +11,15 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
 import pl.put.poznan.sqc.logic.ScenarioParser;
 import pl.put.poznan.sqc.model.Scenario;
+import pl.put.poznan.sqc.visitor.KeywordCountVisitor;
+import pl.put.poznan.sqc.visitor.LevelLimitVisitor;
+import pl.put.poznan.sqc.visitor.StepCountVisitor;
+
+import java.util.Collections;
+import java.util.Map;
 
 /**
  * REST controller exposing Scenario Quality Checker (SQC) endpoints
@@ -60,5 +67,61 @@ public class ScenarioController {
         Scenario scenario = scenarioParser.parse(scenarioJson);
         logger.debug("Parsed scenario '{}'", scenario.getTitle());
         return ResponseEntity.ok(scenario);
+    }
+
+    /**
+     * Counts all steps in the given scenario, including nested substeps.
+     *
+     * @param scenarioJson raw JSON representation of a scenario
+     * @return HTTP 200 with JSON containing {@code stepCount}
+     * @throws JsonProcessingException if the request body is not valid scenario JSON
+     */
+    @PostMapping(value = "/step-count", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String, Integer>> countSteps(@RequestBody(required = false) String scenarioJson)
+            throws JsonProcessingException {
+        logger.info("POST /api/scenarios/step-count");
+        Scenario scenario = scenarioParser.parse(scenarioJson);
+        StepCountVisitor visitor = new StepCountVisitor();
+        scenario.accept(visitor);
+        return ResponseEntity.ok(Collections.singletonMap("stepCount", visitor.getStepCount()));
+    }
+
+    /**
+     * Counts steps starting with keywords (IF, ELSE, FOR EACH) in the given scenario.
+     *
+     * @param scenarioJson raw JSON representation of a scenario
+     * @return HTTP 200 with JSON containing {@code keywordCount}
+     * @throws JsonProcessingException if the request body is not valid scenario JSON
+     */
+    @PostMapping(value = "/keyword-count", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String, Integer>> countKeywords(@RequestBody(required = false) String scenarioJson)
+            throws JsonProcessingException {
+        logger.info("POST /api/scenarios/keyword-count");
+        Scenario scenario = scenarioParser.parse(scenarioJson);
+        KeywordCountVisitor visitor = new KeywordCountVisitor();
+        scenario.accept(visitor);
+        return ResponseEntity.ok(Collections.singletonMap("keywordCount", visitor.getKeywordCount()));
+    }
+
+    /**
+     * Returns a copy of the given scenario truncated to the specified nesting level.
+     *
+     * @param scenarioJson raw JSON representation of a scenario
+     * @param level        maximum nesting level to retain (must be {@code >= 1})
+     * @return HTTP 200 with the truncated {@link Scenario} as JSON, or HTTP 400 if {@code level < 1}
+     * @throws JsonProcessingException if the request body is not valid scenario JSON
+     */
+    @PostMapping(value = "/limit-level", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Scenario> limitLevel(
+            @RequestBody(required = false) String scenarioJson,
+            @RequestParam("level") int level) throws JsonProcessingException {
+        logger.info("POST /api/scenarios/limit-level?level={}", level);
+        if (level < 1) {
+            return ResponseEntity.badRequest().build();
+        }
+        Scenario scenario = scenarioParser.parse(scenarioJson);
+        LevelLimitVisitor visitor = new LevelLimitVisitor(level);
+        scenario.accept(visitor);
+        return ResponseEntity.ok(visitor.getLimitedScenario());
     }
 }
