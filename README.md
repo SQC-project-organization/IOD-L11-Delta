@@ -25,3 +25,73 @@ Aktor systemowy: System
 5. Bibliotekarz zatwierdza dodanie książki.
 6. System informuje o poprawnym dodaniu książki.
 ```
+
+## Format JSON scenariusza
+
+Scenariusz przesyłany do aplikacji (parsowany za pomocą Spring Boot / Jackson do modelu `Scenario`) ma następującą strukturę:
+
+| Pole | Typ | Opis |
+| --- | --- | --- |
+| `title` | `string` | Tytuł scenariusza |
+| `actors` | `string[]` | Lista nazw aktorów zewnętrznych (mapowana na `List<Actor>`) |
+| `systemActor` | `string` | Nazwa aktora systemowego (mapowana na `Actor`) |
+| `steps` | `Step[]` | Lista kroków najwyższego poziomu |
+| `steps[].text` | `string` | Treść kroku |
+| `steps[].substeps` | `Step[]` *(opcjonalne)* | Rekurencyjna lista podkroków (dowolny poziom zagnieżdżenia) |
+
+### Przykładowy JSON
+
+```json
+{
+  "title": "Dodanie książki",
+  "actors": [
+    "Bibliotekarz"
+  ],
+  "systemActor": "System",
+  "steps": [
+    {
+      "text": "Bibliotekarz wybiera opcje dodania nowej pozycji książkowej"
+    },
+    {
+      "text": "Wyświetla się formularz."
+    },
+    {
+      "text": "Bibliotekarz podaje dane książki."
+    },
+    {
+      "text": "IF: Bibliotekarz pragnie dodać egzemplarze książki",
+      "substeps": [
+        {
+          "text": "Bibliotekarz wybiera opcję definiowania egzemplarzy"
+        },
+        {
+          "text": "System prezentuje zdefiniowane egzemplarze"
+        },
+        {
+          "text": "FOR EACH egzemplarz:",
+          "substeps": [
+            {
+              "text": "Bibliotekarz wybiera opcję dodania egzemplarza"
+            },
+            {
+              "text": "System prosi o podanie danych egzemplarza"
+            },
+            {
+              "text": "Bibliotekarz podaje dane egzemplarza i zatwierdza."
+            },
+            {
+              "text": "System informuje o poprawnym dodaniu egzemplarza i prezentuje zaktualizowaną listę egzemplarzy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Bibliotekarz zatwierdza dodanie książki."
+    },
+    {
+      "text": "System informuje o poprawnym dodaniu książki."
+    }
+  ]
+}
+```

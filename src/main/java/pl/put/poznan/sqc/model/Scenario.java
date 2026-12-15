@@ -1,5 +1,7 @@
 package pl.put.poznan.sqc.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -14,21 +16,25 @@ public class Scenario {
     /**
      * Title of the scenario.
      */
+    @JsonProperty("title")
     private String title;
 
     /**
      * List of external actors participating in the scenario.
      */
+    @JsonProperty("actors")
     private List<Actor> actors;
 
     /**
      * System actor participating in the scenario.
      */
+    @JsonProperty("systemActor")
     private Actor systemActor;
 
     /**
      * Top-level steps of the scenario.
      */
+    @JsonProperty("steps")
     private List<Step> steps;
 
     /**
