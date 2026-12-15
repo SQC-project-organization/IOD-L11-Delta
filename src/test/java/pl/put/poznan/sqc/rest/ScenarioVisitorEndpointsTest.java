@@ -110,4 +110,33 @@ class ScenarioVisitorEndpointsTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.steps.length()").value(0));
     }
+
+    @Test
+    void numberedTextEndpointReturnsNumberedScenarioText() throws Exception {
+        String json =
+                "{"
+                + "\"title\":\"Numbered\","
+                + "\"actors\":[\"Librarian\"],"
+                + "\"systemActor\":\"System\","
+                + "\"steps\":["
+                + "  {\"text\":\"Librarian opens form\"},"
+                + "  {\"text\":\"IF: Librarian adds copies\",\"substeps\":["
+                + "    {\"text\":\"System saves copy\"},"
+                + "    {\"text\":\"FOR EACH copy:\",\"substeps\":["
+                + "      {\"text\":\"Librarian enters data\"}"
+                + "    ]}"
+                + "  ]}"
+                + "]}";
+        String expected = ""
+                + "1. Librarian opens form\n"
+                + "2. IF: Librarian adds copies\n"
+                + "    2.1. System saves copy\n"
+                + "    2.2. FOR EACH copy:\n"
+                + "        2.2.1. Librarian enters data";
+        mockMvc.perform(post("/api/scenarios/numbered-text")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.text").value(expected));
+    }
 }
