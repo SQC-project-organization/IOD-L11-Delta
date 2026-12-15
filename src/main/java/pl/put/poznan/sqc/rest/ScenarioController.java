@@ -16,6 +16,7 @@ import pl.put.poznan.sqc.logic.ScenarioParser;
 import pl.put.poznan.sqc.model.Scenario;
 import pl.put.poznan.sqc.visitor.KeywordCountVisitor;
 import pl.put.poznan.sqc.visitor.LevelLimitVisitor;
+import pl.put.poznan.sqc.visitor.NumberedTextVisitor;
 import pl.put.poznan.sqc.visitor.StepCountVisitor;
 import pl.put.poznan.sqc.visitor.StepsWithoutActorVisitor;
 
@@ -143,5 +144,23 @@ public class ScenarioController {
         StepsWithoutActorVisitor visitor = new StepsWithoutActorVisitor();
         scenario.accept(visitor);
         return ResponseEntity.ok(Collections.singletonMap("steps", visitor.getStepsWithoutActor()));
+    }
+
+    /**
+     * Returns the given scenario rendered as plain text with hierarchical
+     * numbering of steps and substeps.
+     *
+     * @param scenarioJson raw JSON representation of a scenario
+     * @return HTTP 200 with JSON containing a {@code text} field with the numbered scenario
+     * @throws JsonProcessingException if the request body is not valid scenario JSON
+     */
+    @PostMapping(value = "/numbered-text", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String, String>> numberedText(
+            @RequestBody(required = false) String scenarioJson) throws JsonProcessingException {
+        logger.info("POST /api/scenarios/numbered-text");
+        Scenario scenario = scenarioParser.parse(scenarioJson);
+        NumberedTextVisitor visitor = new NumberedTextVisitor();
+        scenario.accept(visitor);
+        return ResponseEntity.ok(Collections.singletonMap("text", visitor.getNumberedText()));
     }
 }
