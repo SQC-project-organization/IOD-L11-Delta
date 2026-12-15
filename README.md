@@ -98,6 +98,9 @@ Scenariusz przesyłany do aplikacji (parsowany za pomocą Spring Boot / Jackson 
 
 ## Dokumentacja
 
-- [Diagram klas UML (PlantUML)](docs/uml/class-diagram.puml)
+- Diagram klas UML
+- Diagram sekwencji UML – POST /api/scenarios/step-count
 
 ![Diagram klas](docs/uml/class-diagram.png)
+
+![Diagram sekwencji](docs/uml/sequence-diagram.png)
