@@ -1,5 +1,8 @@
 package pl.put.poznan.sqc.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonValue;
+
 import java.util.Objects;
 
 /**
@@ -24,6 +27,7 @@ public class Actor {
      *
      * @param name name of the actor
      */
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public Actor(String name) {
         this.name = name;
     }
@@ -33,6 +37,7 @@ public class Actor {
      *
      * @return actor name
      */
+    @JsonValue
     public String getName() {
         return name;
     }
