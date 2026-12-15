@@ -95,3 +95,9 @@ Scenariusz przesyłany do aplikacji (parsowany za pomocą Spring Boot / Jackson 
   ]
 }
 ```
+
+## Dokumentacja
+
+- [Diagram klas UML (PlantUML)](docs/uml/class-diagram.puml)
+
+![Diagram klas](docs/uml/class-diagram.png)
