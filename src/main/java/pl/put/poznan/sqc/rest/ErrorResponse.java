@@ -7,9 +7,24 @@ import java.time.Instant;
  */
 public class ErrorResponse {
 
+    /**
+     * HTTP status code of the error response.
+     */
     private final int status;
+
+    /**
+     * Short HTTP status reason phrase.
+     */
     private final String error;
+
+    /**
+     * Detailed description of what went wrong.
+     */
     private final String message;
+
+    /**
+     * UTC timestamp of when the error response was created (ISO-8601 format).
+     */
     private final String timestamp;
 
     /**
@@ -26,18 +41,38 @@ public class ErrorResponse {
         this.timestamp = Instant.now().toString();
     }
 
+    /**
+     * Returns the HTTP status code of the error response.
+     *
+     * @return HTTP status code
+     */
     public int getStatus() {
         return status;
     }
 
+    /**
+     * Returns the short HTTP status reason phrase.
+     *
+     * @return HTTP status reason phrase
+     */
     public String getError() {
         return error;
     }
 
+    /**
+     * Returns the detailed description of what went wrong.
+     *
+     * @return error message
+     */
     public String getMessage() {
         return message;
     }
 
+    /**
+     * Returns the UTC timestamp of when the error response was created.
+     *
+     * @return ISO-8601 timestamp
+     */
     public String getTimestamp() {
         return timestamp;
     }
