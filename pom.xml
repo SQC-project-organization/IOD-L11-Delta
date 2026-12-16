@@ -13,7 +13,7 @@
 
     <groupId>pl.put.poznan</groupId>
     <artifactId>scenario-quality-checker</artifactId>
-    <version>0.1</version>
+    <version>0.1.0</version>
     <name>Scenario Quality Checker</name>
     <description>Aplikacja do analizy i weryfikacji jakości scenariuszy wymagań</description>
 
