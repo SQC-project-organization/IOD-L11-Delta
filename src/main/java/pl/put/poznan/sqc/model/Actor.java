@@ -51,6 +51,12 @@ public class Actor {
         this.name = name;
     }
 
+    /**
+     * Compares this actor to another object by actor name.
+     *
+     * @param o object to compare with
+     * @return {@code true} if the other object is an actor with the same name
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -63,11 +69,21 @@ public class Actor {
         return Objects.equals(name, actor.name);
     }
 
+    /**
+     * Returns a hash code based on the actor name.
+     *
+     * @return hash code of the actor
+     */
     @Override
     public int hashCode() {
         return Objects.hash(name);
     }
 
+    /**
+     * Returns a string representation of the actor.
+     *
+     * @return string containing the actor name
+     */
     @Override
     public String toString() {
         return "Actor{name='" + name + "'}";

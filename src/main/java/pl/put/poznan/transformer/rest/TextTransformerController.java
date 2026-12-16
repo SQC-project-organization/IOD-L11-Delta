@@ -7,12 +7,26 @@ import pl.put.poznan.transformer.logic.TextTransformer;
 import java.util.Arrays;
 
 
+/**
+ * Example REST controller that exposes text transformation endpoints.
+ */
 @RestController
 @RequestMapping("/{text}")
 public class TextTransformerController {
 
+    /**
+     * Logger used to trace incoming text transformation requests.
+     */
     private static final Logger logger = LoggerFactory.getLogger(TextTransformerController.class);
 
+    /**
+     * Transforms the text given as a path variable using transformations
+     * supplied as a query parameter.
+     *
+     * @param text       text to transform
+     * @param transforms names of the transformations to apply
+     * @return transformed text as JSON
+     */
     @RequestMapping(method = RequestMethod.GET, produces = "application/json")
     public String get(@PathVariable String text,
                               @RequestParam(value="transforms", defaultValue="upper,escape") String[] transforms) {
@@ -26,6 +40,14 @@ public class TextTransformerController {
         return transformer.transform(text);
     }
 
+    /**
+     * Transforms the text given as a path variable using transformations
+     * supplied in the request body.
+     *
+     * @param text       text to transform
+     * @param transforms names of the transformations to apply
+     * @return transformed text as JSON
+     */
     @RequestMapping(method = RequestMethod.POST, produces = "application/json")
     public String post(@PathVariable String text,
                       @RequestBody String[] transforms) {
@@ -42,5 +64,3 @@ public class TextTransformerController {
 
 
 }
-
-
