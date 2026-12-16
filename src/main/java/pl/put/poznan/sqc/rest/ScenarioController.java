@@ -86,6 +86,7 @@ public class ScenarioController {
         Scenario scenario = scenarioParser.parse(scenarioJson);
         StepCountVisitor visitor = new StepCountVisitor();
         scenario.accept(visitor);
+        logger.debug("Computed stepCount={} for scenario '{}'", visitor.getStepCount(), scenario.getTitle());
         return ResponseEntity.ok(Collections.singletonMap("stepCount", visitor.getStepCount()));
     }
 
@@ -103,6 +104,7 @@ public class ScenarioController {
         Scenario scenario = scenarioParser.parse(scenarioJson);
         KeywordCountVisitor visitor = new KeywordCountVisitor();
         scenario.accept(visitor);
+        logger.debug("Computed keywordCount={} for scenario '{}'", visitor.getKeywordCount(), scenario.getTitle());
         return ResponseEntity.ok(Collections.singletonMap("keywordCount", visitor.getKeywordCount()));
     }
 
@@ -120,11 +122,13 @@ public class ScenarioController {
             @RequestParam("level") int level) throws JsonProcessingException {
         logger.info("POST /api/scenarios/limit-level?level={}", level);
         if (level < 1) {
+            logger.debug("Rejected limit-level request with invalid level={}", level);
             return ResponseEntity.badRequest().build();
         }
         Scenario scenario = scenarioParser.parse(scenarioJson);
         LevelLimitVisitor visitor = new LevelLimitVisitor(level);
         scenario.accept(visitor);
+        logger.debug("Limited scenario '{}' to level={}", scenario.getTitle(), level);
         return ResponseEntity.ok(visitor.getLimitedScenario());
     }
 
@@ -143,6 +147,7 @@ public class ScenarioController {
         Scenario scenario = scenarioParser.parse(scenarioJson);
         StepsWithoutActorVisitor visitor = new StepsWithoutActorVisitor();
         scenario.accept(visitor);
+        logger.debug("Found {} steps without actor in scenario '{}'", visitor.getStepsWithoutActor().size(), scenario.getTitle());
         return ResponseEntity.ok(Collections.singletonMap("steps", visitor.getStepsWithoutActor()));
     }
 
@@ -161,6 +166,7 @@ public class ScenarioController {
         Scenario scenario = scenarioParser.parse(scenarioJson);
         NumberedTextVisitor visitor = new NumberedTextVisitor();
         scenario.accept(visitor);
+        logger.debug("Generated numbered text ({} chars) for scenario '{}'", visitor.getNumberedText().length(), scenario.getTitle());
         return ResponseEntity.ok(Collections.singletonMap("text", visitor.getNumberedText()));
     }
 }

@@ -52,14 +52,19 @@ public class KeywordCountVisitor implements ScenarioVisitor {
      *
      * @param step the step being visited
      */
-    @Override
+        @Override
     public void visit(Step step) {
         String text = step.getText();
         if (text != null && KEYWORD_PATTERN.matcher(text.trim()).matches()) {
             this.keywordCount++;
-            logger.debug("Matched keyword in step: '{}'", text);
+            logger.debug("Matched keyword in step (total={}): '{}'", keywordCount, text);
+        } else {
+            logger.debug("Step does not start with keyword: '{}'", text);
         }
     }
+
+
+    
 
     /**
      * Returns the total number of steps starting with a keyword.
