@@ -55,7 +55,7 @@ public class StepsWithoutActorVisitor implements ScenarioVisitor {
      *
      * @param scenario the scenario being visited
      */
-    @Override
+        @Override
     public void visit(Scenario scenario) {
         logger.info("Starting actor check for scenario '{}'", scenario.getTitle());
         this.actorNames = new ArrayList<>();
@@ -69,22 +69,20 @@ public class StepsWithoutActorVisitor implements ScenarioVisitor {
             this.actorNames.add(systemActor.getName().trim());
         }
         this.stepsWithoutActor.clear();
+        logger.debug("Collected valid actors for scenario '{}': {}", scenario.getTitle(), actorNames);
     }
 
-    /**
-     * Checks whether the visited step starts with an actor name after skipping
-     * any leading control keyword and records it if it does not.
-     *
-     * @param step the step being visited
-     */
     @Override
     public void visit(Step step) {
         String text = step.getText();
         if (!startsWithActor(text)) {
             this.stepsWithoutActor.add(text);
             logger.debug("Step without actor: '{}'", text);
+        } else {
+            logger.debug("Step starts with valid actor: '{}'", text);
         }
     }
+
 
     /**
      * Checks whether the given step text starts with one of the scenario actors,
