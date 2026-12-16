@@ -76,16 +76,24 @@ public class LevelLimitVisitor implements ScenarioVisitor {
      * @param currentLevel current nesting depth (1-based)
      * @return copied list of steps truncated at {@link #maxLevel}
      */
-    private List<Step> copyStepsToLevel(List<Step> steps, int currentLevel) {
+        private List<Step> copyStepsToLevel(List<Step> steps, int currentLevel) {
         List<Step> result = new ArrayList<>();
         for (Step step : steps) {
-            List<Step> substeps = currentLevel < maxLevel
-                    ? copyStepsToLevel(step.getSubsteps(), currentLevel + 1)
-                    : new ArrayList<>();
+            List<Step> substeps;
+            if (currentLevel < maxLevel) {
+                substeps = copyStepsToLevel(step.getSubsteps(), currentLevel + 1);
+            } else {
+                if (step.hasSubsteps()) {
+                    logger.debug("Truncating {} substeps of '{}' at max level {}",
+                            step.getSubsteps().size(), step.getText(), maxLevel);
+                }
+                substeps = new ArrayList<>();
+            }
             result.add(new Step(step.getText(), substeps));
         }
         return result;
     }
+
 
     /**
      * Returns the resulting scenario limited to the configured level.

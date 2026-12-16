@@ -167,6 +167,12 @@ public class Scenario {
         }
     }
 
+    /**
+     * Compares this scenario to another object by title, actors, system actor and steps.
+     *
+     * @param o object to compare with
+     * @return {@code true} if the other object is an equal scenario
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -182,11 +188,21 @@ public class Scenario {
                 && Objects.equals(steps, scenario.steps);
     }
 
+    /**
+     * Returns a hash code based on all scenario fields.
+     *
+     * @return hash code of the scenario
+     */
     @Override
     public int hashCode() {
         return Objects.hash(title, actors, systemActor, steps);
     }
 
+    /**
+     * Returns a string representation of the scenario.
+     *
+     * @return string containing title, actors, system actor and steps
+     */
     @Override
     public String toString() {
         return "Scenario{title='" + title + "', actors=" + actors

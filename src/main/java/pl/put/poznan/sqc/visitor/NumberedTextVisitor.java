@@ -71,7 +71,7 @@ public class NumberedTextVisitor implements ScenarioVisitor {
      * @param parentNumber number prefix of the parent step (empty for top level)
      * @param level        current nesting level (1-based)
      */
-    private void appendSteps(List<Step> steps, String parentNumber, int level) {
+        private void appendSteps(List<Step> steps, String parentNumber, int level) {
         for (int i = 0; i < steps.size(); i++) {
             Step step = steps.get(i);
             String number = parentNumber.isEmpty()
@@ -83,9 +83,11 @@ public class NumberedTextVisitor implements ScenarioVisitor {
             text.append(number).append(". ");
             String stepText = step.getText();
             text.append(stepText != null ? stepText : "").append('\n');
+            logger.debug("Numbered step {} (level {}): '{}'", number, level, stepText);
             appendSteps(step.getSubsteps(), number, level + 1);
         }
     }
+
 
     /**
      * Returns the generated numbered text of the scenario.

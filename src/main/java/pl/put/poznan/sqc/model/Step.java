@@ -125,6 +125,12 @@ public class Step {
         }
     }
 
+    /**
+     * Compares this step to another object by text and substeps.
+     *
+     * @param o object to compare with
+     * @return {@code true} if the other object is an equal step
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -137,11 +143,21 @@ public class Step {
         return Objects.equals(text, step.text) && Objects.equals(substeps, step.substeps);
     }
 
+    /**
+     * Returns a hash code based on step text and substeps.
+     *
+     * @return hash code of the step
+     */
     @Override
     public int hashCode() {
         return Objects.hash(text, substeps);
     }
 
+    /**
+     * Returns a string representation of the step.
+     *
+     * @return string containing step text and substeps
+     */
     @Override
     public String toString() {
         return "Step{text='" + text + "', substeps=" + substeps + "}";

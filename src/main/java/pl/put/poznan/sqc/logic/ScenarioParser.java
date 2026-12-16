@@ -2,6 +2,8 @@ package pl.put.poznan.sqc.logic;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import pl.put.poznan.sqc.model.Scenario;
 
 import java.util.Objects;
@@ -11,6 +13,11 @@ import java.util.Objects;
  * and serializes {@link Scenario} objects back to JSON using Jackson.
  */
 public class ScenarioParser {
+
+    /**
+     * Logger used to trace scenario JSON parsing and serialization.
+     */
+    private static final Logger logger = LoggerFactory.getLogger(ScenarioParser.class);
 
     /**
      * Jackson ObjectMapper used for JSON serialization and deserialization.
@@ -43,9 +50,13 @@ public class ScenarioParser {
      */
     public Scenario parse(String json) throws JsonProcessingException {
         if (json == null || json.isBlank()) {
+            logger.debug("Rejected null or blank scenario JSON");
             throw new IllegalArgumentException("Scenario JSON must not be null or blank");
         }
-        return objectMapper.readValue(json, Scenario.class);
+        logger.debug("Parsing scenario JSON ({} chars)", json.length());
+        Scenario scenario = objectMapper.readValue(json, Scenario.class);
+        logger.debug("Parsed scenario '{}'", scenario.getTitle());
+        return scenario;
     }
 
     /**
@@ -57,6 +68,7 @@ public class ScenarioParser {
      */
     public String toJson(Scenario scenario) throws JsonProcessingException {
         Objects.requireNonNull(scenario, "Scenario must not be null");
+        logger.debug("Serializing scenario '{}' to JSON", scenario.getTitle());
         return objectMapper.writeValueAsString(scenario);
     }
 }
